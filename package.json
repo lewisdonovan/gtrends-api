@@ -1,0 +1,89 @@
+{
+  "name": "gtrends-api",
+  "version": "0.1.0",
+  "description": "Typed client, CLI and MCP server for the official Google Trends API (alpha)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./mock": {
+      "types": "./dist/esm/mock-index.d.ts",
+      "import": "./dist/esm/mock-index.js",
+      "require": "./dist/cjs/mock-index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "gtrends": "./dist/cjs/cli.js",
+    "gtrends-mcp": "./dist/cjs/mcp.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lewisdonovan/gtrends-api.git"
+  },
+  "homepage": "https://github.com/lewisdonovan/gtrends-api",
+  "bugs": {
+    "url": "https://github.com/lewisdonovan/gtrends-api/issues"
+  },
+  "keywords": [
+    "google-trends",
+    "google-trends-api",
+    "trends",
+    "search-trends",
+    "seo",
+    "analytics",
+    "mcp",
+    "cli",
+    "google-api"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/fix-cjs.mjs",
+    "typecheck": "tsc -p tsconfig.esm.json --noEmit && tsc -p tsconfig.cjs.json --noEmit",
+    "lint": "eslint src test examples",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"examples/**/*.mjs\" \"*.md\" \"*.json\"",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "npm run build",
+    "release": "semantic-release"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/commit-analyzer": "^13.0.0",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/github": "^10.1.1",
+    "@semantic-release/npm": "^12.0.1",
+    "@semantic-release/release-notes-generator": "^14.0.0",
+    "@types/node": "^22.15.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.36.0",
+    "prettier": "^3.6.2",
+    "semantic-release": "^24.2.7",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.44.0",
+    "vitest": "^3.2.4"
+  }
+}

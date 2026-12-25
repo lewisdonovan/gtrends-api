@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gtrends": {
+      "command": "gtrends-mcp",
+      "env": { "GTRENDS_API_KEY": "your-key", "GTRENDS_BASE_URL": "https://trends.googleapis.com" }
+    }
+  }
+}
