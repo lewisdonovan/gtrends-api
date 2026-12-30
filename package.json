@@ -1,6 +1,6 @@
 {
   "name": "gtrends-api",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed client, CLI and MCP server for the official Google Trends API (alpha)",
   "license": "MIT",
   "type": "module",
